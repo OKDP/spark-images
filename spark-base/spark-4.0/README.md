@@ -77,7 +77,23 @@ not prove that a dependency consumes it or is included in the final image.
 | `fasterxml.jackson.version` | `2.18.11` |
 | `jetty.version` | `11.0.26` |
 | `fasterxml.jackson.databind.version` | `2.18.11` |
-| `codehaus.jackson.version` | `1.9.14.jdk17-redhat-00001` |
+| `hive.jackson.scope` | `provided` (no codehaus Jackson 1.x in the distribution, see below) |
+
+### codehaus Jackson 1.x is not shipped
+
+`hive.jackson.scope` is set to `provided`, the value that Spark's own `hive-jackson-provided` Maven profile sets. The distribution therefore contains no `jackson-core-asl` or `jackson-mapper-asl` jar and no `hive-jackson/` directory, as in Spark 4.1 ([SPARK-48231](https://issues.apache.org/jira/browse/SPARK-48231)).
+
+Upstream Spark 4.0.5 ships version 1.9.13 in `hive-jackson/` and `examples/jars/`, which vulnerability scanners report as CVE-2019-10202 and CVE-2019-10172.
+
+Nothing shipped in the `spark-base` and `spark` images needs these classes. Hive 2.3.10, which Spark 4.0.5 uses, moved to Jackson 2, and Spark's Hive support, including the built-in Hive UDFs, works without codehaus Jackson.
+
+This is a behavior change for third-party code (user applications, Hive SerDes or UDFs) that uses `org.codehaus.jackson` classes and expects Spark to provide them, for example `org.apache.hive.hcatalog.data.JsonSerDe` from `hive-hcatalog-core` 2.3.9. Such code fails with `NoClassDefFoundError: org/codehaus/jackson/...`. Pass the jars with the job, so that the driver and the executors both load them:
+
+```bash
+spark-submit --jars /path/to/jackson-core-asl-<version>.jar,/path/to/jackson-mapper-asl-<version>.jar ...
+```
+
+The image does not scan or patch jars passed this way: version 1.9.13, the latest on Maven Central, is affected by CVE-2019-10172 (XML external entities are expanded) and CVE-2019-10202.
 
 ### Dependency targets
 

@@ -35,6 +35,7 @@ properties:
   - property: fasterxml.jackson.databind.version
     # renovate: datasource=maven depName=com.fasterxml.jackson.core:jackson-databind versioning=maven
     value: "2.18.11"
-  - property: codehaus.jackson.version
-    # renovate: datasource=maven depName=org.codehaus.jackson:jackson-core-asl versioning=maven
-    value: "1.9.14.jdk17-redhat-00001"
+  - property: hive.jackson.scope
+    # "provided" keeps codehaus Jackson 1.x out of the distribution, as in Spark 4.1 (SPARK-48231).
+    # Nothing shipped in the image needs it: see "codehaus Jackson 1.x is not shipped" in README.md.
+    value: "provided"
