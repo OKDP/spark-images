@@ -32,9 +32,6 @@ properties:
   - property: jetty.version
     # renovate: datasource=maven depName=org.eclipse.jetty:jetty-http versioning=maven
     value: "11.0.26"
-  - property: fasterxml.jackson.version
-    # renovate: datasource=maven com.fasterxml.jackson.core:jackson-core versioning=maven
-    value: "2.18.9"
   - property: fasterxml.jackson.databind.version
     # renovate: datasource=maven depName=com.fasterxml.jackson.core:jackson-databind versioning=maven
     value: "2.18.11"

@@ -74,14 +74,10 @@ not prove that a dependency consumes it or is included in the final image.
 | `zookeeper.version` | `3.9.7` |
 | `commons-lang3.version` | `3.18.0` |
 | `hadoop.version` | `3.4.3` |
-| `fasterxml.jackson.version` | `2.18.11` (first entry) and `2.18.9` (second entry) |
+| `fasterxml.jackson.version` | `2.18.11` |
 | `jetty.version` | `11.0.26` |
 | `fasterxml.jackson.databind.version` | `2.18.11` |
 | `codehaus.jackson.version` | `1.9.14.jdk17-redhat-00001` |
-
-`fasterxml.jackson.version` is defined twice in
-[pombump-properties.yaml](pombump-properties.yaml) with different values. Resolve
-this in the YAML before relying on either value.
 
 ### Dependency targets
 
