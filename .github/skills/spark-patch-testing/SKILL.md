@@ -86,17 +86,11 @@ The missing-file and CRLF checks are additions to the CI command. CI only prints
 
 GNU `patch` applies a hunk even when its context has drifted, as long as it finds a close match. It reports this as `fuzz` or `offset`. The run still exits 0, so the apply can pass while the patch is fragile.
 
-For an exact check of each patch, run this before applying it:
-
-```bash
-git apply --check --unidiff-zero "$PATCH_PATH"   # exit 0 = exact match
-```
-
 Report to the user, per patch:
 
 | Result | Meaning |
 |---|---|
-| `Hunk #n succeeded` with no fuzz/offset | Exact. |
+| `Exit code 0, all hunks applied, no offset or fuzz reported` | Exact. |
 | `succeeded at N (offset X)` | Applies, but the line moved. Works, but fragile. |
 | `with fuzz N` | Applies, but context changed. Recommend regenerating the patch. |
 | `FAILED` / `.rej` file | Does not apply. The run stops with exit 1. |
