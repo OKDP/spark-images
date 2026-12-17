@@ -47,7 +47,7 @@ runs:
               --group=system:serviceaccounts || true
           # Pull and Load the image into all kind nodes (current setup mono node) for fast executors startup
           docker pull ${{ inputs.ci-repo}}/${{ inputs.image }}:${{ inputs.image-tag }} 
-          kind load docker-image ${{ inputs.ci-repo}}/${{ inputs.image }}:${{ inputs.image-tag }} --name kind-ci-${{ github.job }}
+          docker save --platform linux/amd64 ${{ inputs.ci-repo}}/${{ inputs.image }}:${{ inputs.image-tag }} | kind load image-archive /dev/stdin --name kind-ci-${{ github.job }}
       shell: bash
 
     - name: Change Scala version to ${{ inputs.scala_version }}
